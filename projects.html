@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Porto</title>
+  <style>
+    :root {
+      --bg: #f4f4f4;
+      --text: #222;
+      --muted: #666;
+      --card: #ffffff;
+      --line: #dcdcdc;
+      --accent: #111;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #121212;
+        --text: #eee;
+        --muted: #aaa;
+        --card: #1d1d1d;
+        --line: #333;
+        --accent: #fff;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #121212;
+      --text: #eee;
+      --muted: #aaa;
+      --card: #1d1d1d;
+      --line: #333;
+      --accent: #fff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "suisse Intl", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      letter-spacing: 0.3px;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      padding: 25px 35px;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    nav a.active {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 16px 80px;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      margin-bottom: 12px;
+    }
+
+    .intro {
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 720px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .project {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .project h2 {
+      font-size: 1.3rem;
+    }
+
+    .project .tag {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .project p {
+      font-size: 0.98rem;
+    }
+
+    .project ul {
+      padding-left: 18px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .links {
+      margin-top: auto;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+    }
+
+    .links a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#">About</a>
+    <a href="projects.html" class="active">Projects</a>
+    <a href="#">Contact</a>
+  </nav>
+
+  <main>
+    <h1>Projects</h1>
+    <p class="intro">
+      A few things I have built for school, for practice, and for fun.
+      Each one has a short note on what it does and where to find the code.
+    </p>
+
+    <section class="grid">
+
+      <article class="project" id="verity">
+        <span class="tag">Full-stack and AI</span>
+        <h2>Verity</h2>
+        <p>
+          An AI meeting assistant that turns recordings into transcripts, meeting minutes and action items.
+          It also checks each generated statement against the transcript, so you can see if it is supported.
+        </p>
+        <ul>
+          <li>React, TypeScript, Python, FastAPI</li>
+          <li>Semantic retrieval and NLI for claim checking</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/leago509/verity" target="_blank" rel="noopener">Code</a>
+        </div>
+      </article>
+
+      <article class="project" id="air-quality">
+        <span class="tag">Data and visualization</span>
+        <h2>Air Quality Dashboard</h2>
+        <p>
+          An interactive Streamlit dashboard for the UCI Air Quality dataset.
+          You can filter by pollutant, date, season and hour, and download the filtered data as CSV.
+        </p>
+        <ul>
+          <li>Python, Streamlit, pandas</li>
+          <li>Built for my CCS3133 course project</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/leago509/air-quality-dashboard" target="_blank" rel="noopener">Code</a>
+        </div>
+      </article>
+
+      <article class="project" id="pollhub">
+        <span class="tag">Blockchain</span>
+        <h2>PollHub</h2>
+        <p>
+          A polling app built as one Solidity smart contract on Ethereum.
+          Each wallet can vote once per poll, and the results stay public on the chain.
+        </p>
+        <ul>
+          <li>Solidity, Ethereum wallets</li>
+          <li>Owner-created polls with 2 to 4 options and a deadline</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/leago509/pollhub-appv.2" target="_blank" rel="noopener">Code</a>
+          <a href="https://pollhub.website" target="_blank" rel="noopener">Live site</a>
+        </div>
+      </article>
+
+      <article class="project" id="isu-visa">
+        <span class="tag">Web app</span>
+        <h2>ISU Visa Management System</h2>
+        <p>
+          A web system for an international student services unit to manage visa records, renewal applications,
+          supporting documents, insurance claims and notifications. Students can handle their own requests, and staff can review them.
+        </p>
+        <ul>
+          <li>PHP, MySQL</li>
+          <li>Group project with three classmates, I worked on it with them</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/chitko84/isu_visa_mangement_system" target="_blank" rel="noopener">Code</a>
+        </div>
+      </article>
+
+      <article class="project" id="inventory">
+        <span class="tag">Console app</span>
+        <h2>Inventory Management System</h2>
+        <p>
+          A console program in C# for adding products, updating stock, viewing inventory and removing items.
+          It checks user input so prices and quantities cannot be invalid.
+        </p>
+        <ul>
+          <li>C#, .NET console</li>
+          <li>Made during my IBM course</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/leago509/inventory-management-system-basic-using-C-" target="_blank" rel="noopener">Code</a>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Porto</p>
+  </footer>
+
+</body>
+</html>
